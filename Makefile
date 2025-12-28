@@ -1,6 +1,7 @@
 # Compiler and flags
 CC = gcc
 CFLAGS = -g -Wall -Wextra -std=c17 -Iinclude
+LDLIBS = -lX11 -lXrandr
 
 # Output directories
 BIN_DIR = bin
@@ -21,7 +22,7 @@ all: $(BIN)
 # Link object files into final binary
 $(BIN): $(OBJ)
 	@mkdir -p $(BIN_DIR)
-	$(CC) $(OBJ) -o $(BIN)
+	$(CC) $(OBJ) -o $(BIN) $(LDLIBS)
 
 # Compile each C file into an object file
 $(OBJ_DIR)/%.o: %.c
